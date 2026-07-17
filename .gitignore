@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
+.eggs/
+*.whl
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.p8
+*.pem
+*.key
+rsa_key.*
+secrets/
+
+# Node
+node_modules/
+app/dist/
+app/node_modules/
+.npm/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs & runtime
+*.log
+logs/
+.pids/
+
+# Data exports & local data
+backups/
+exports/
+*.csv
+*.parquet
+
+# Snowflake local config
+.snowflake/
+profile.json
+
+# Config with credentials (use config.yaml.template as base)
+scripts/config.yaml
+
+# Cortex Code agent workspace
+.cortex/
+
+# Binary tools (download via manage.sh)
+mqttx-cli-*
+
+# Terraform / IaC state
+*.tfstate
+*.tfstate.backup
+.terraform/

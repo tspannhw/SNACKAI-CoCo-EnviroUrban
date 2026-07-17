@@ -1,0 +1,38 @@
+# Enviro Urban IoT Pipeline Configuration
+# Copy to config.yaml and update values with your credentials
+
+snowflake:
+  account: "YOUR_ACCOUNT"
+  user: "YOUR_USER"
+  private_key_path: "~/.snowflake/rsa_key.p8"
+  role: "ACCOUNTADMIN"
+  warehouse: "INGEST"
+  database: "IOT_LAB"
+  schema: "SENSORS"
+  table: "ENVIRO_READINGS"
+  pipe: "ENVIRO_READINGS_PIPE"
+
+mqtt:
+  broker: "YOUR_MQTT_BROKER_HOST"
+  port: 1883
+  username: "YOUR_MQTT_USER"
+  password: "YOUR_MQTT_PASSWORD"
+  topic: "enviro/snowurban"
+  client_id: "envirourban-snowflake-reader"
+  keepalive: 60
+  reconnect_delay_min: 1
+  reconnect_delay_max: 120
+
+alerts:
+  slack_webhook: "YOUR_SLACK_WEBHOOK_URL"
+  channel: "#edge-alerts"
+  alert_on_disconnect: true
+  alert_on_parse_error: true
+  max_errors_before_alert: 3
+
+logging:
+  level: "INFO"
+  format: "json"
+  file: "logs/mqtt_reader.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
